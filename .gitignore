@@ -1,0 +1,17 @@
+# Local dependencies and hosting tools
+node_modules/
+.vercel/
+.firebase/
+
+# Local environment and service-account credentials
+.env
+.env.*
+!.env.example
+*-firebase-adminsdk-*.json
+service-account*.json
+serviceAccount*.json
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db

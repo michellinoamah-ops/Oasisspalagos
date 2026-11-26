@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2d3020">
+    <meta name="description" content="Staff desk at Oasis Spa Lagos. Book a massage in Victoria Island or Lekki Phase 1, or arrange a home, office or hotel visit anywhere in Lagos.">
+    <title>Staff desk | Oasis Spa Lagos</title>
+    <link rel="icon" href="assets/lotus.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Raleway:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="admin.css">
+    <script defer src="navigation.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-inner">
+        <nav id="site-menu" class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="treatments.html">Treatments</a>
+          <a href="experience.html">Our spa</a>
+          <a href="journal.html">Journal</a>
+          <a href="visit.html">Visit us</a>
+        </nav>
+        <a class="button" href="book.html">Book a session</a>
+        <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+    </header>
+    <main class="staff" id="main">
+      <section class="staff-intro">
+        <p class="staff-label">Oasis Spa Lagos</p>
+        <h1>Staff desk</h1>
+        <p>Manage bookings, treatment prices, customer reviews and the spa journal.</p>
+      </section>
+      <p id="staff-message" role="status" aria-live="polite">Connecting to staff sign-in…</p>
+      <form id="sign-in" class="staff-panel" hidden>
+        <h2>Staff sign-in</h2>
+        <label>Email address<input type="email" name="email" autocomplete="username" required>
+        </label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button>Sign in</button>
+      </form>
+      <section id="desk" hidden>
+        <div class="staff-actions">
+          <button type="button" data-panel="bookings" aria-pressed="true">Booking requests</button>
+          <button type="button" data-panel="posts" aria-pressed="false">Journal posts</button>
+          <button type="button" data-panel="prices" aria-pressed="false">Treatment prices</button>
+          <button type="button" data-panel="guest-reviews" aria-pressed="false">Customer reviews</button>
+          <button type="button" id="logout">Sign out</button>
+        </div>
+        <section id="bookings" class="staff-panel">
+          <h2>Booking requests</h2>
+          <p>Newest requests appear first. Confirm the treatment and final price with the guest.</p>
+          <div id="booking-list">
+          </div>
+        </section>
+        <section id="prices" class="staff-panel" hidden>
+          <h2>Treatment prices</h2>
+          <form id="price-editor">
+            <label>Treatment<select name="service" required></select></label>
+            <label>One-hour price in naira
+              <input name="rate" type="number" step="1" min="0" max="999999999" inputmode="numeric" placeholder="Price by enquiry">
+            </label>
+            <p>Leave the amount empty for an enquiry. For Kings Massage, an empty amount restores the ×2 rate with the base price to be confirmed. A Lagos home visit adds ₦10,000.</p>
+            <button type="submit" disabled>Save price</button>
+          </form>
+        </section>
+        <section id="guest-reviews" hidden>
+          <div class="staff-panel">
+            <h2>Customer reviews</h2>
+            <p>Add feedback that the customer has agreed to share. Published reviews appear on the Our spa page, and the newest published review is featured on the homepage.</p>
+            <button id="new-review" type="button">Add customer review</button>
+            <div id="review-list"></div>
+          </div>
+          <form class="staff-panel" id="review-editor" hidden>
+            <h2 id="review-heading">Add customer review</h2>
+            <label>Customer display name<input name="guest" required maxlength="100"></label>
+            <label>Area (optional)<input name="area" maxlength="100"></label>
+            <label>Customer’s words<textarea name="quote" required rows="5" maxlength="1500"></textarea></label>
+            <label>Visibility<select name="visibility">
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select></label>
+            <div class="staff-actions">
+              <button type="submit">Save review</button>
+              <button type="button" id="close-review">Cancel</button>
+            </div>
+          </form>
+        </section>
+        <section id="posts" hidden>
+          <div class="staff-panel">
+            <h2>Journal posts</h2>
+            <button id="new-post" type="button">New article</button>
+            <div id="post-list">
+            </div>
+          </div>
+          <form class="staff-panel" id="editor" hidden>
+            <h2 id="editor-title">New article</h2>
+            <label>Title<input name="title" required maxlength="140">
+            </label>
+            <label>Short introduction<textarea name="summary" maxlength="350" rows="2" required></textarea>
+            </label>
+            <label>Article text<textarea name="body" required rows="12" maxlength="35000"></textarea>
+            </label>
+            <label>Article date<input name="date" type="date" required>
+            </label>
+            <label>Visibility<select name="visibility">
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+              </select>
+            </label>
+            <div class="staff-actions">
+              <button>Save article</button>
+              <button id="close-editor" type="button">Close editor</button>
+            </div>
+          </form>
+        </section>
+      </section>
+      <script src="admin.js" type="module"></script>
+    </main>
+    <footer>
+      <div class="foot-inner">
+        <div>
+          <a class="brand" href="index.html" aria-label="Oasis Spa Lagos home">
+            <img src="assets/lotus.png" alt="">
+            <span>
+              <b>OASIS SPA</b>
+              <small>LAGOS</small>
+            </span>
+          </a>
+          <p>Relax &amp; Rejuvenating</p>
+          <p>16 Amodu Ojikutu Street,<br>Victoria Island, Lagos</p>
+          <p>36 Omorinre Johnson Street,<br>Lekki Phase 1, Lagos</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <div class="foot-links">
+            <a href="treatments.html">Treatments &amp; prices</a>
+            <a href="experience.html#safety">Safety &amp; trust</a>
+            <a href="experience.html#reviews">Guest reviews</a>
+            <a href="visit.html#faq">Guest questions</a>
+          </div>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <div class="foot-links">
+            <a href="tel:+2348024176808">08024176808</a>
+            <a href="https://wa.me/2348024176808">WhatsApp</a>
+            <a href="https://www.instagram.com/theoasisspalagos/">Instagram</a>
+            <a href="book.html">Book a session</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-end">
+        <span>© 2026 Oasis Spa Lagos</span>
+        <a href="admin.html">Staff desk</a>
+      </div>
+    </footer>
+  </body>
+</html>
