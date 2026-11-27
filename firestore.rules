@@ -1,80 +1,201 @@
 rules_version = '2';
+
 service cloud.firestore {
+
   match /databases/{database}/documents {
+
     function staff() {
+
       return request.auth != null &&
+
         get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true;
+
     }
+
     function shortText(value, max) {
+
       return value is string && value.size() <= max;
+
     }
+
     match /admins/{uid} {
+
       allow get: if request.auth != null && request.auth.uid == uid;
+
     }
+
     match /bookings/{id} {
+
       allow create: if id.matches('[A-Za-z0-9-]{20,64}') &&
+
         request.resource.data.keys().hasOnly([
+
           'name', 'phone', 'service', 'location', 'area', 'date', 'time',
-          'notes', 'estimate', 'status', 'createdAt'
+
+          'notes', 'estimate', 'status', 'createdAt', 'pin', 'liveKey'
+
         ]) &&
+
         request.resource.data.status == 'New' &&
+
         request.resource.data.createdAt == request.time &&
+
         shortText(request.resource.data.name, 100) &&
+
         request.resource.data.name.size() > 0 &&
+
         shortText(request.resource.data.phone, 32) &&
+
         request.resource.data.phone.size() >= 7 &&
+
         shortText(request.resource.data['service'], 100) &&
+
         request.resource.data['service'].size() > 0 &&
+
         request.resource.data.location in ['studio', 'home'] &&
+
+        (request.resource.data.get('pin', null) == null ||
+
+          (request.resource.data.location == 'home' && request.resource.data.pin is latlng)) &&
+
+        (request.resource.data.get('liveKey', null) == null ||
+
+          (request.resource.data.location == 'home' && request.resource.data.liveKey is string &&
+
+            request.resource.data.liveKey.matches('[0-9a-f-]{36}'))) &&
+
         shortText(request.resource.data.area, 300) &&
+
         (request.resource.data.location == 'studio' || request.resource.data.area.size() > 0) &&
+
         request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') &&
+
         request.resource.data.time.matches('[0-9]{2}:[0-9]{2}') &&
+
         shortText(request.resource.data.notes, 1200) &&
+
         (request.resource.data.estimate == null ||
+
           (request.resource.data.estimate is int && request.resource.data.estimate >= 0));
-      allow read: if staff();
-      allow update: if staff() &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
-        request.resource.data.status in ['New', 'Contacted', 'Confirmed', 'Completed', 'Cancelled'];
-    }
-    match /prices/{id} {
-      allow read: if true;
-      allow create, update: if staff() &&
-        id in ['swedish', 'deep-tissue', 'hot-stone', 'combination', 'erotic',
-          'nuru', 'combination-nuru', 'couple', 'kings', 'aromatherapy',
-          'specialty-kings', 'specialty-couples'] &&
-        request.resource.data.keys().hasOnly(['rate', 'updatedAt']) &&
-        (request.resource.data.rate == null || (request.resource.data.rate is int &&
-          request.resource.data.rate >= 0 && request.resource.data.rate <= 999999999)) &&
-        request.resource.data.updatedAt == request.time;
-    }
-    match /reviews/{id} {
-      function validReview() {
-        let review = request.resource.data;
-        return review.keys().hasOnly(['guest', 'area', 'quote', 'published', 'createdAt', 'updatedAt']) &&
-          shortText(review.guest, 100) && review.guest.size() > 0 &&
-          shortText(review.area, 100) && shortText(review.quote, 1500) && review.quote.size() > 0 &&
-          review.published is bool && review.updatedAt == request.time;
+
+      allow read, delete: if staff();
+
+      match /positions/{key} {
+
+        function validPosition() {
+
+          let booking = get(/databases/$(database)/documents/bookings/$(id)).data;
+
+          let incoming = request.resource.data;
+
+          return booking.liveKey == key && booking.location == 'home' &&
+
+            request.time < booking.createdAt + duration.value(30, 'm') &&
+
+            incoming.keys().hasOnly(['pin', 'updatedAt']) &&
+
+            (incoming.pin == null || incoming.pin is latlng) && incoming.updatedAt == request.time;
+
+        }
+
+        allow read, delete: if staff();
+
+        allow create: if validPosition();
+
+        allow update: if resource.data.pin != null && validPosition();
+
       }
-      allow read: if resource.data.published == true || staff();
-      allow create: if staff() && validReview() && request.resource.data.createdAt == request.time;
-      allow update: if staff() && validReview() && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow update: if staff() &&
+
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+
+        request.resource.data.status in ['New', 'Contacted', 'Confirmed', 'Completed', 'Cancelled'];
+
     }
-    match /posts/{id} {
-      allow read: if staff() || resource.data.published == true;
+
+    match /prices/{id} {
+
       allow delete: if staff();
+
+      allow read: if true;
+
       allow create, update: if staff() &&
-        request.resource.data.keys().hasOnly(['title', 'summary', 'body', 'published', 'date', 'updatedAt']) &&
-        shortText(request.resource.data.title, 140) &&
-        request.resource.data.title.size() > 0 &&
-        shortText(request.resource.data.summary, 350) &&
-        shortText(request.resource.data.body, 35000) &&
-        request.resource.data.body.size() > 0 &&
-        request.resource.data.published is bool &&
-        request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') &&
+
+        id in ['swedish', 'deep-tissue', 'hot-stone', 'combination', 'erotic',
+
+          'nuru', 'combination-nuru', 'couple', 'kings', 'aromatherapy',
+
+          'specialty-kings', 'specialty-couples'] &&
+
+        request.resource.data.keys().hasOnly(['rate', 'updatedAt']) &&
+
+        (request.resource.data.rate == null || (request.resource.data.rate is int &&
+
+          request.resource.data.rate >= 0 && request.resource.data.rate <= 999999999)) &&
+
         request.resource.data.updatedAt == request.time;
+
     }
+
+    match /reviews/{id} {
+
+      allow delete: if staff();
+
+      function validReview() {
+
+        let review = request.resource.data;
+
+        return review.keys().hasOnly(['guest', 'area', 'quote', 'published', 'createdAt', 'updatedAt']) &&
+
+          shortText(review.guest, 100) && review.guest.size() > 0 &&
+
+          shortText(review.area, 100) && shortText(review.quote, 1500) && review.quote.size() > 0 &&
+
+          review.published is bool && review.updatedAt == request.time;
+
+      }
+
+      allow read: if resource.data.published == true || staff();
+
+      allow create: if staff() && validReview() && request.resource.data.createdAt == request.time;
+
+      allow update: if staff() && validReview() && request.resource.data.createdAt == resource.data.createdAt;
+
+    }
+
+    match /posts/{id} {
+
+      allow read: if staff() || resource.data.published == true;
+
+      allow delete: if staff();
+
+      allow create, update: if staff() &&
+
+        request.resource.data.keys().hasOnly(['title', 'summary', 'body', 'published', 'date', 'updatedAt']) &&
+
+        shortText(request.resource.data.title, 140) &&
+
+        request.resource.data.title.size() > 0 &&
+
+        shortText(request.resource.data.summary, 350) &&
+
+        shortText(request.resource.data.body, 35000) &&
+
+        request.resource.data.body.size() > 0 &&
+
+        request.resource.data.published is bool &&
+
+        request.resource.data.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') &&
+
+        request.resource.data.updatedAt == request.time;
+
+    }
+
   }
+
 }
+
+
+
 

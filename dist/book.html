@@ -1,202 +1,441 @@
 <!doctype html>
+
 <html lang="en-NG">
+
   <head>
+
     <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <meta name="theme-color" content="#2d3020">
+
     <meta name="description" content="Book a session at Oasis Spa Lagos. Book a massage in Victoria Island or Lekki Phase 1, or arrange a home, office or hotel visit anywhere in Lagos.">
+
     <title>Book a session | Oasis Spa Lagos</title>
+
     <link rel="icon" href="assets/lotus.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Raleway:wght@400;500;600;700&amp;display=swap">
+
     <link rel="stylesheet" href="site.css">
+
     <link rel="stylesheet" href="booking.css">
+
     <script defer src="navigation.js"></script>
+
     <script type="module" src="public-updates.js"></script>
+
   </head>
+
   <body>
+
     <a class="skip" href="#main">Skip to content</a>
+
     <header class="site-header">
+
       <div class="nav-inner">
+
         <nav id="site-menu" class="nav-links" aria-label="Main navigation">
+
           <a href="index.html">Home</a>
+
           <a href="treatments.html">Treatments</a>
+
           <a href="experience.html">Our spa</a>
+
           <a href="journal.html">Journal</a>
+
           <a href="visit.html">Visit us</a>
+
         </nav>
+
         <a class="button" href="book.html">Book a session</a>
+
         <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+
       </div>
+
     </header>
+
     <main id="main" class="booking-page">
+
       <section class="os-intro">
+
         <div class="os-frame">
+
           <p class="os-kicker">Reservations</p>
+
           <h1>Book your <em>session.</em></h1>
+
           <p>Tell us what you have in mind. The team will get in touch to confirm your therapist, time and final price.</p>
+
         </div>
+
       </section>
+
       <div class="os-frame os-book-layout">
-        <form id="booking-form" class="os-form">
+
+        <form id="booking-form" class="os-form" novalidate>
+
           <fieldset>
+
             <legend>Your session</legend>
+
             <label for="treatment">Treatment</label>
+
             <select id="treatment" name="treatment" required>
+
               <option value="">Select a treatment</option>
+
               <optgroup label="Relaxation massages">
+
                 <option value="swedish" data-rate="45000" data-name="Swedish Massage">Swedish Massage · ₦45,000</option>
+
                 <option value="deep-tissue" data-rate="55000" data-name="Deep Tissue Massage">Deep Tissue Massage · ₦55,000</option>
+
                 <option value="hot-stone" data-rate="60000" data-name="Hot Stone Massage">Hot Stone Massage · ₦60,000</option>
+
               </optgroup>
+
               <optgroup label="Specialty massages">
+
                 <option value="combination" data-rate="60000" data-name="Combination Massage">Combination Massage · ₦60,000</option>
+
                 <option value="erotic" data-rate="70000" data-name="Erotic Massage">Erotic Massage · ₦70,000</option>
+
                 <option value="nuru" data-rate="80000" data-name="Nuru Massage">Nuru Massage · ₦80,000</option>
+
                 <option value="combination-nuru" data-rate="100000" data-name="Combination Nuru">Combination Nuru · ₦100,000</option>
+
               </optgroup>
+
               <optgroup label="Couples &amp; Kings">
+
                 <option value="couple" data-rate="110000" data-name="Couple Massage">Couple Massage · ₦110,000</option>
+
                 <option value="kings" data-rate="" data-name="Kings Massage">Kings Massage · ×2</option>
+
               </optgroup>
+
               <optgroup label="Additional treatments">
+
                 <option value="aromatherapy" data-rate="" data-name="Jet-Set Aromatherapy">Jet-Set Aromatherapy · Ask for price</option>
+
                 <option value="specialty-kings" data-rate="" data-name="Erotic / Nuru Kings Massage">Erotic / Nuru Kings Massage · Ask for price</option>
+
                 <option value="specialty-couples" data-rate="" data-name="Erotic / Nuru Couples Massage">Erotic / Nuru Couples Massage · Ask for price</option>
+
               </optgroup>
+
             </select>
+
             <p class="os-field-label" id="place-label">Where would you like your session?</p>
+
             <div class="os-place" role="group" aria-labelledby="place-label">
+
               <label>
+
                 <input type="radio" name="location" value="studio" checked>
+
                 <span>At the spa<small>Choose a branch</small>
+
                 </span>
+
               </label>
+
               <label>
+
                 <input type="radio" name="location" value="home">
+
                 <span>Home service<small>Anywhere in Lagos · +₦10,000</small>
+
                 </span>
+
               </label>
+
             </div>
+
             <div id="branch-wrap">
+
               <label for="branch">Which spa would you like to visit?</label>
+
               <select name="branch" id="branch" required>
+
                 <option value="">Choose your onsite location</option>
+
                 <option value="vi">16 Amodu Ojikutu Street, Victoria Island, Lagos</option>
+
                 <option value="lekki">36 Omorinre Johnson Street, Lekki Phase 1, Lagos</option>
+
               </select>
+
             </div>
+
             <div id="area-wrap" hidden>
-              <label for="area">Lagos area or neighbourhood</label>
-              <input id="area" name="area" maxlength="300" placeholder="e.g. Ikeja GRA">
-              <div class="location-sharing">
-            <h3>Share your live location</h3>
-            <p>Open the spa’s chat on your phone, tap the attachment or + button, choose <strong>Location → Share live location</strong>, then select a duration and send. You can stop sharing in the chat at any time.</p>
-            <a class="textlink" href="https://wa.me/2348024176808?text=Hello%20Oasis%20Spa%2C%20I%20would%20like%20to%20share%20my%20live%20location." target="_blank" rel="noopener">Open WhatsApp to share location</a>
-          </div>
+
+              <label for="area">Home, hotel or office address</label>
+
+              <input id="area" name="area" maxlength="300" autocomplete="street-address"
+
+                     placeholder="House number, street and area in Lagos">
+
+              <button id="show-map" type="button">Preview address on map</button>
+
+              <button id="use-gps" type="button">Use my current location</button>
+
+              <button id="clear-gps" type="button" hidden>Remove GPS pin</button>
+
+              <div id="map-panel" hidden>
+
+                <iframe id="address-map" title="Booking location on Google Maps"
+
+                        width="100%" height="225" loading="lazy"></iframe>
+
+                <a id="map-link" target="_blank" rel="noopener">Open in Google Maps</a>
+
+              </div>
+
+              <p id="gps-message" role="status"></p>
+
+              <label><input type="checkbox" id="live-staff" style="width: auto; min-height: 0; accent-color: var(--olive);">
+
+                Share my live location with spa staff for up to 30 minutes after booking.
+
+              </label>
+
+              <p>Keep this page open for updates. You can stop sharing below.</p>
+
+              <p>For live WhatsApp sharing, open the spa chat on your phone, tap + or the
+
+                attachment icon, then choose Location → Share live location.</p>
+
+              <a href="https://wa.me/2348024176808" target="_blank" rel="noopener">Open spa chat</a>
+
             </div>
+
             <div class="os-pair">
+
               <div>
+
                 <label for="visit-date">Preferred date</label>
+
                 <input id="visit-date" name="date" type="date" required>
+
               </div>
+
               <div>
+
                 <label for="visit-time">Preferred start time</label>
-                <input id="visit-time" name="time" type="time" min="08:00" max="22:00" required>
+
+                <select id="visit-time" name="time" required aria-describedby="time-help">
+
+                  <option value="">Choose a date first</option>
+
+                </select>
+
+                <p id="time-help" role="status"></p>
+
               </div>
+
             </div>
+
             <p class="os-help">Lagos time. We open daily from 8 AM to 11 PM. For requests within four hours, <a href="tel:+2348024176808">call us</a> for availability.</p>
+
           </fieldset>
+
           <fieldset>
+
             <legend>Your details</legend>
+
             <div class="os-pair">
+
               <div>
+
                 <label for="guest-name">Name</label>
+
                 <input id="guest-name" name="name" autocomplete="name" maxlength="100" required>
+
               </div>
+
               <div>
+
                 <label for="guest-phone">Phone or WhatsApp number</label>
+
                 <input id="guest-phone" name="phone" type="tel" autocomplete="tel" minlength="7" maxlength="32" required>
+
               </div>
+
             </div>
+
             <label for="requests">Anything else? <span>(optional)</span>
+
             </label>
+
             <textarea id="requests" name="notes" rows="3" maxlength="1200" placeholder="Extra time, hotel visit or a preferred massage style"></textarea>
+
           </fieldset>
+
           <p id="mobile-estimate" class="os-mobile-estimate" aria-live="polite"></p>
+
           <button type="submit" id="request-button" class="os-primary" disabled>Send booking request</button>
+
           <a id="whatsapp-booking" class="os-wa" href="https://wa.me/2348024176808" target="_blank" rel="noopener">Request on WhatsApp</a>
+
           <div class="os-result" role="status" aria-live="polite" id="booking-result">
+
           </div>
+
+          <p id="live-status" role="status"></p>
+
+          <button id="stop-location" type="button" hidden>Stop sharing live location</button>
+
           <noscript>
+
             <p>Please call or use WhatsApp to arrange your appointment.</p>
+
           </noscript>
+
         </form>
+
         <aside class="os-summary">
+
           <p class="os-kicker">Your booking</p>
+
           <h2>Session summary</h2>
+
           <p id="summary-name">Choose a treatment to see its price.</p>
+
           <p id="summary-location" aria-live="polite"></p>
+
           <dl aria-live="polite">
+
             <div>
+
               <dt>Treatment</dt>
+
               <dd id="summary-base">—</dd>
+
             </div>
+
             <div>
+
               <dt>Home visit</dt>
+
               <dd id="summary-fee">₦0</dd>
+
             </div>
+
             <div class="os-total">
+
               <dt>Estimated total</dt>
+
               <dd id="summary-total">—</dd>
+
             </div>
+
           </dl>
+
           <p class="os-summary-note">Listed rates cover one hour. Extra time and treatments priced by enquiry will be confirmed with you.</p>
+
           <hr>
+
           <h3>Prefer to call?</h3>
+
           <a href="tel:+2348024176808">08024176808</a>
+
           <p><a href="visit.html">Branch addresses and directions</a></p>
+
         </aside>
+
       </div>
+
       <script defer src="booking.js"></script>
+
     </main>
+
     <footer>
+
       <div class="foot-inner">
+
         <div>
+
           <a class="brand" href="index.html" aria-label="Oasis Spa Lagos home">
+
             <img src="assets/lotus.png" alt="">
+
             <span>
+
               <b>OASIS SPA</b>
+
               <small>LAGOS</small>
+
             </span>
+
           </a>
+
           <p>Relax &amp; Rejuvenating</p>
+
           <p>16 Amodu Ojikutu Street,<br>Victoria Island, Lagos</p>
+
           <p>36 Omorinre Johnson Street,<br>Lekki Phase 1, Lagos</p>
+
         </div>
+
         <div>
+
           <h3>Explore</h3>
+
           <div class="foot-links">
+
             <a href="treatments.html">Treatments &amp; prices</a>
+
             <a href="experience.html#safety">Safety &amp; trust</a>
+
             <a href="experience.html#reviews">Guest reviews</a>
+
             <a href="visit.html#faq">Guest questions</a>
+
           </div>
+
         </div>
+
         <div>
+
           <h3>Get in touch</h3>
+
           <div class="foot-links">
+
             <a href="tel:+2348024176808">08024176808</a>
+
             <a href="https://wa.me/2348024176808">WhatsApp</a>
+
             <a href="https://www.instagram.com/theoasisspalagos/">Instagram</a>
+
             <a href="book.html">Book a session</a>
+
           </div>
+
         </div>
+
       </div>
+
       <div class="footer-end">
+
         <span>© 2026 Oasis Spa Lagos</span>
+
         <a href="admin.html">Staff desk</a>
+
       </div>
+
     </footer>
+
   </body>
+
 </html>
+
+
+
+
