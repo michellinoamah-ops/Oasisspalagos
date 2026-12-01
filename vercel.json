@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/book.htlm",
+      "destination": "/book",
+      "permanent": true
+    }
+  ]
+}
