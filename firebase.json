@@ -4,6 +4,22 @@
   },
   "hosting": {
     "public": "dist",
-    "ignore": ["**/.*", "**/node_modules/**"]
+    "ignore": [
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/book.htlm",
+        "destination": "/book",
+        "type": 301
+      }
+    ]
   }
 }
+
+
+
+
