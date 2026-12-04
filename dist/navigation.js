@@ -51,6 +51,43 @@ if (pageHero) {
   }
   pageHero.append(marks);
 }
+// Oasis Spa contact tracking. Append once at the end of navigation.js.
+;(() => {
+  if (window.oasisContactTracking) return;
+  window.oasisContactTracking = true;
+
+  function track(event) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event });
+  }
+
+  if (document.querySelector('#booking-form')) {
+    track('booking_page_view');
+  }
+
+  // Wait for the booking form to validate before counting a WhatsApp click.
+  document.addEventListener('click', (click) => {
+    if (click.defaultPrevented) return;
+    const link = click.target.closest('a[href]');
+    if (!link) return;
+
+    if (link.protocol === 'tel:') {
+      track('phone_click');
+      return;
+    }
+
+    // Send only the event name. The WhatsApp URL can contain private details.
+    const hosts = ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'];
+    if (link.protocol === 'whatsapp:' || hosts.includes(link.hostname)) {
+      track('whatsapp_click');
+    }
+  });
+})();
+
+
+
+
+
 
 
 
