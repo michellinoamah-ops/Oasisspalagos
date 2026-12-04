@@ -598,8 +598,6 @@
 
       submitted = true;
 
-      if (data.liveKey) startLive(await import('./cloud.js'), reference, data.liveKey);
-
       output.textContent = 'Request received. Oasis Spa will contact you to confirm availability.';
 
     } catch {
@@ -619,6 +617,76 @@
       send.textContent = submitted ? 'Request received' : 'Send booking request';
 
     }
+
+    if (!submitted) return;
+
+    const local = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+
+    const destination = local ? 'thank-you.html' : '/thank-you';
+
+    let finished = false;
+
+    function showReceipt() {
+
+      if (finished) return;
+
+      finished = true;
+
+      if (!data.liveKey) {
+
+        location.replace(destination);
+
+        return;
+
+      }
+
+      // Keep the GPS watcher in this document while showing the receipt.
+
+      const receipt = document.querySelector('#receipt').content.cloneNode(true);
+
+      const controls = receipt.querySelector('#sharing-controls');
+
+      controls.append(liveStatus, stopButton);
+
+      stopButton.style.cssText = 'background:white;color:#242719;padding:12px;border-radius:12px';
+
+      liveStatus.style.color = 'white';
+
+      document.querySelector('main').replaceWith(receipt);
+
+      document.title = 'Thank you | Oasis Spa Lagos';
+
+      history.replaceState(null, '', destination);
+
+      document.querySelector('main h1').focus();
+
+      window.scrollTo(0, 0);
+
+    }
+
+    if (data.liveKey) {
+
+      import('./cloud.js').then(cloud => startLive(cloud, reference, data.liveKey))
+
+        .catch(() => { liveStatus.textContent = 'Location sharing could not start. Please call the spa.'; });
+
+    }
+
+    // Continue even when a browser blocks Google Tag Manager.
+
+    setTimeout(showReceipt, 1200);
+
+    window.dataLayer = window.dataLayer || [];
+
+    window.dataLayer.push({
+
+      event: 'booking_success',
+
+      eventCallback: showReceipt,
+
+      eventTimeout: 1000
+
+    });
 
   });
 
