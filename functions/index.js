@@ -97,7 +97,7 @@ exports.oasisBookingAlert = onDocumentCreated({
 
 async function deliverToAdmin(uid, id) {
   const entries = await devices.where('uid', '==', uid).get();
-  await Promise.all(entries.docs.map(async entry => {
+  const deliveries = await Promise.allSettled(entries.docs.map(async entry => {
     const marker = db.collection('oasisAlertReceipts').doc(hash(id + entry.id));
     if ((await marker.get()).exists) return;
     const current = await entry.ref.get();
@@ -105,4 +105,7 @@ async function deliverToAdmin(uid, id) {
     await send(current, id, 'booking');
     await marker.set({ expiresAt: new Date(Date.now() + 86400000) });
   }));
+  // Finish recording successful sends before the trigger can request a retry.
+  const failure = deliveries.find(result => result.status === 'rejected');
+  if (failure) throw failure.reason;
 }
