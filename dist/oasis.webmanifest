@@ -1,0 +1,10 @@
+{
+  "name": "Oasis Spa Staff",
+  "short_name": "Oasis Staff",
+  "start_url": "/admin#bookings",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffaf1",
+  "theme_color": "#2d3020",
+  "icons": [{ "src": "/assets/oasis-tab.png", "sizes": "64x64", "type": "image/png" }]
+}
